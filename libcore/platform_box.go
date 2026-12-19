@@ -158,7 +158,7 @@ func (w *boxPlatformInterfaceWrapper) FindConnectionOwner(request *adapter.FindC
 	}
 	owner := &adapter.ConnectionOwner{UserId: uid}
 	if packageName, err := intfBox.PackageNameByUid(uid); err == nil && packageName != "" {
-		owner.AndroidPackageNames = []string{packageName}
+		owner.PackageNames = []string{packageName}
 	}
 	return owner, nil
 }
@@ -229,6 +229,14 @@ func (w *boxPlatformInterfaceWrapper) UsePlatformBridge() bool {
 
 func (w *boxPlatformInterfaceWrapper) CreateBridge(options adapter.BridgeOptions) (adapter.BridgeSession, error) {
 	return nil, E.New("platform bridge is not supported on android")
+}
+
+func (w *boxPlatformInterfaceWrapper) UsePlatformAutoRedirect() bool {
+	return false
+}
+
+func (w *boxPlatformInterfaceWrapper) CreateAutoRedirect(options adapter.AutoRedirectOptions) (adapter.AutoRedirectSession, error) {
+	return nil, E.New("platform auto-redirect is not supported on android")
 }
 
 // io.Writer
